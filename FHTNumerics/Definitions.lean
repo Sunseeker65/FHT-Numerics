@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Definitions
@@ -15,6 +17,8 @@ function times a constant phase.
 * `rFive…`, `rSeven…` are the coefficients of the power of the signal in the profile, the number
   r in the hypothesis `FHTN723Edge.Edge` of `FHTN726Exceptions`.
 -/
+
+@[expose] public section
 
 namespace FHTNum
 open Set MeasureTheory
