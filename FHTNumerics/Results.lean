@@ -1,11 +1,13 @@
+import FHTNumerics.Fifth
 import FHTNumerics.Signs
 import FHTNumerics.Values
 
 /-!
-# Results: the first four numbers r are not zero
+# Results: twelve of the twenty numbers r are not zero
 
 p = 5 are the sixth powers of the masses, p = 7 the eighth powers, n = 1/3, 1/2, 2/3 are the ratios
-An = 432α, 180α, 67.5α. The remaining sixteen numbers need the signs of u₅ and u₇.
+An = 432α, 180α, 67.5α. n = 1/5, …, 4/5 follow from the signs
+of u₅. The remaining eight numbers need the signs of u₇ and bounds for u₅ at n = 1/3 and 2/3.
 -/
 
 namespace FHTNum
@@ -64,5 +66,75 @@ theorem rSevenHalf_ne : rSevenHalf ≠ 0 := by
 /-- The first four of the twenty numbers r. -/
 theorem first_four : rFiveThird1 ≠ 0 ∧ rFiveThird2 ≠ 0 ∧ rFiveHalf ≠ 0 ∧ rSevenHalf ≠ 0 :=
   ⟨rFiveThird1_ne, rFiveThird2_ne, rFiveHalf_ne, rSevenHalf_ne⟩
+
+/-- r at n = 1/5, sixth powers. -/
+theorem rFiveFifth1_ne : rFiveFifth1 ≠ 0 := by
+  have h := fifth1_pos
+  have g : 0 < rFiveFifth1 := by
+    unfold rFiveFifth1
+    linarith
+  exact g.ne'
+
+/-- r at n = 2/5, sixth powers. -/
+theorem rFiveFifth2_ne : rFiveFifth2 ≠ 0 := by
+  have h := fifth2_pos
+  have g : 0 < rFiveFifth2 := by
+    unfold rFiveFifth2
+    linarith
+  exact g.ne'
+
+/-- r at n = 3/5, sixth powers. -/
+theorem rFiveFifth3_ne : rFiveFifth3 ≠ 0 := by
+  have h := fifth3_neg
+  have g : 0 < rFiveFifth3 := by
+    unfold rFiveFifth3
+    linarith
+  exact g.ne'
+
+/-- r at n = 4/5, sixth powers. -/
+theorem rFiveFifth4_ne : rFiveFifth4 ≠ 0 := by
+  have h := fifth4_neg
+  have g : 0 < rFiveFifth4 := by
+    unfold rFiveFifth4
+    linarith
+  exact g.ne'
+
+/-- r at n = 1/5, eighth powers. -/
+theorem rSevenFifth1_ne : rSevenFifth1 ≠ 0 := by
+  have h := fifth1_pos
+  have g : rSevenFifth1 < 0 := by
+    unfold rSevenFifth1
+    linarith
+  exact g.ne
+
+/-- r at n = 2/5, eighth powers. -/
+theorem rSevenFifth2_ne : rSevenFifth2 ≠ 0 := by
+  have h := fifth2_pos
+  have g : rSevenFifth2 < 0 := by
+    unfold rSevenFifth2
+    linarith
+  exact g.ne
+
+/-- r at n = 3/5, eighth powers. -/
+theorem rSevenFifth3_ne : rSevenFifth3 ≠ 0 := by
+  have h := fifth3_neg
+  have g : rSevenFifth3 < 0 := by
+    unfold rSevenFifth3
+    linarith
+  exact g.ne
+
+/-- r at n = 4/5, eighth powers. -/
+theorem rSevenFifth4_ne : rSevenFifth4 ≠ 0 := by
+  have h := fifth4_neg
+  have g : rSevenFifth4 < 0 := by
+    unfold rSevenFifth4
+    linarith
+  exact g.ne
+
+/-- The eight numbers r at n = 1/5, …, 4/5. -/
+theorem eight_fifths : (rFiveFifth1 ≠ 0 ∧ rFiveFifth2 ≠ 0 ∧ rFiveFifth3 ≠ 0 ∧ rFiveFifth4 ≠ 0) ∧
+    rSevenFifth1 ≠ 0 ∧ rSevenFifth2 ≠ 0 ∧ rSevenFifth3 ≠ 0 ∧ rSevenFifth4 ≠ 0 :=
+  ⟨⟨rFiveFifth1_ne, rFiveFifth2_ne, rFiveFifth3_ne, rFiveFifth4_ne⟩,
+    rSevenFifth1_ne, rSevenFifth2_ne, rSevenFifth3_ne, rSevenFifth4_ne⟩
 
 end FHTNum

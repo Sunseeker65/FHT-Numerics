@@ -15,7 +15,8 @@ are visible hypotheses. The aim of this repository is to prove them one after th
 | `FHTNumerics/Values.lean` | Five values of the integral to six digits. |
 | `FHTNumerics/DigitsTwenty.lean`, `DigitsFifty.lean` | The same method to twenty and fifty digits, to measure the cost. |
 | `FHTNumerics/Chain.lean` | The chain that defines u₅ and u₇ starts with u₁ and u₃. |
-| `FHTNumerics/Results.lean` | `first_four`: four of the twenty numbers r are not zero. |
+| `FHTNumerics/Fifth.lean` | `uFive_form`: u₅ in closed form up to one bounded number, and the signs of u₅ at n = 1/5, 2/5, 3/5, 4/5, without numerics. |
+| `FHTNumerics/Results.lean` | `first_four` and `eight_fifths`: twelve of the twenty numbers r are not zero. |
 
 ## How it is checked
 
