@@ -7,4 +7,6 @@ import FHTNumerics.DigitsTwenty
 import FHTNumerics.DigitsFifty
 import FHTNumerics.Chain
 import FHTNumerics.Fifth
+import FHTNumerics.Seventh
+import FHTNumerics.LastEight
 import FHTNumerics.Results

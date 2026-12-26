@@ -16,7 +16,9 @@ are visible hypotheses. The aim of this repository is to prove them one after th
 | `FHTNumerics/DigitsTwenty.lean`, `DigitsFifty.lean` | The same method to twenty and fifty digits, to measure the cost. |
 | `FHTNumerics/Chain.lean` | The chain that defines u₅ and u₇ starts with u₁ and u₃. |
 | `FHTNumerics/Fifth.lean` | `uFive_form`: u₅ in closed form up to one bounded number, and the signs of u₅ at n = 1/5, 2/5, 3/5, 4/5, without numerics. |
-| `FHTNumerics/Results.lean` | `first_four` and `eight_fifths`: twelve of the twenty numbers r are not zero. |
+| `FHTNumerics/Seventh.lean` | `uSeven_eq`: u₇ in closed form up to two bounded numbers. |
+| `FHTNumerics/LastEight.lean` | The signs of u₇ at n = 1/7, …, 6/7 and the numbers r at n = 1/3 and 2/3, eighth powers. |
+| `FHTNumerics/Results.lean` | `all_twenty`: none of the twenty numbers r is zero. |
 
 ## How it is checked
 

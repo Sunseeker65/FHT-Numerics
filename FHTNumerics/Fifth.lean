@@ -643,11 +643,11 @@ theorem twoZ_real (h0 : 0 < n) (h1 : n < 1) {t : ℝ} (ht : 0 ≤ t) :
   field_simp
   ring
 
-/-- u₅ for 0 < n < 1. -/
-theorem uFive_form (h0 : 0 < n) (h1 : n < 1) : ∃ d : ℝ, d ≤ -8 * Kg n ^ 2 * intB n ∧
+/-- u₅ for 0 < n < 1, with the last number as an integral. -/
+theorem uFive_eq (h0 : 0 < n) (h1 : n < 1) :
     uFive n = rotI n * ((-4 * Kg n ^ 2 * intB n : ℝ) : ℂ) + rot n * ((-2 * Kg n ^ 5 : ℝ) : ℂ) +
-      rot n ^ 3 * ((-8 * Kg n ^ 2 * intB n : ℝ) : ℂ) + rot n ^ 5 * (d : ℂ) := by
-  refine ⟨_, int_three h0 h1, ?_⟩
+      rot n ^ 3 * ((-8 * Kg n ^ 2 * intB n : ℝ) : ℂ) +
+      rot n ^ 5 * ((∫ t in Ioi (0 : ℝ), ex t * cThree n t : ℝ) : ℂ) := by
   have q1 : Po fun y => ex y * (y ^ n * av n y) := Po.expo.mul ((p_po h0 h1).mul (av_po h0 h1))
   have j0 : Integrable (fun x : ℝ =>
       rotI n * ((-8 * intB n * (ex x * (ex x * (x ^ n * av n x))) : ℝ) : ℂ))
@@ -695,6 +695,12 @@ theorem uFive_form (h0 : 0 < n) (h1 : n < 1) : ∃ d : ℝ, d ≤ -8 * Kg n ^ 2 
   rw [int_pa h0 h1, int_two h0 h1, intC_eq h0 h1]
   push_cast
   ring
+
+/-- u₅ for 0 < n < 1. -/
+theorem uFive_form (h0 : 0 < n) (h1 : n < 1) : ∃ d : ℝ, d ≤ -8 * Kg n ^ 2 * intB n ∧
+    uFive n = rotI n * ((-4 * Kg n ^ 2 * intB n : ℝ) : ℂ) + rot n * ((-2 * Kg n ^ 5 : ℝ) : ℂ) +
+      rot n ^ 3 * ((-8 * Kg n ^ 2 * intB n : ℝ) : ℂ) + rot n ^ 5 * (d : ℂ) :=
+  ⟨_, int_three h0 h1, uFive_eq h0 h1⟩
 
 end
 

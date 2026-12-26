@@ -61,7 +61,8 @@ if [ "${STEP_AUDIT:-}" = success ]; then
     echo "| --- | --- |"
     sed -nE 's/^PROVED ([^ ]+) ([^ ]+)$/| `\1` | `\2` |/p' report.log
     echo
-    echo "Open: $(sed -nE 's/^OPEN ([^ ]+)$/`\1`/p' report.log | paste -sd ' ' -)"
+    [ "$open" -gt 0 ] || echo "Open: none"
+    [ "$open" -eq 0 ] || echo "Open: $(sed -nE 's/^OPEN ([^ ]+)$/`\1`/p' report.log | paste -sd ' ' -)"
     echo
     echo "### Statements in Results.lean"
     echo '```'

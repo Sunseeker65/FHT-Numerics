@@ -1,13 +1,14 @@
 import FHTNumerics.Fifth
+import FHTNumerics.LastEight
 import FHTNumerics.Signs
 import FHTNumerics.Values
 
 /-!
-# Results: twelve of the twenty numbers r are not zero
+# Results: the twenty numbers r are not zero
 
 p = 5 are the sixth powers of the masses, p = 7 the eighth powers, n = 1/3, 1/2, 2/3 are the ratios
 An = 432α, 180α, 67.5α. n = 1/5, …, 4/5 follow from the signs
-of u₅. The remaining eight numbers need the signs of u₇ and bounds for u₅ at n = 1/3 and 2/3.
+of u₅, n = 1/7, …, 6/7 from those of u₇.
 -/
 
 namespace FHTNum
@@ -136,5 +137,71 @@ theorem eight_fifths : (rFiveFifth1 ≠ 0 ∧ rFiveFifth2 ≠ 0 ∧ rFiveFifth3 
     rSevenFifth1 ≠ 0 ∧ rSevenFifth2 ≠ 0 ∧ rSevenFifth3 ≠ 0 ∧ rSevenFifth4 ≠ 0 :=
   ⟨⟨rFiveFifth1_ne, rFiveFifth2_ne, rFiveFifth3_ne, rFiveFifth4_ne⟩,
     rSevenFifth1_ne, rSevenFifth2_ne, rSevenFifth3_ne, rSevenFifth4_ne⟩
+
+/-- r at n = 1/7, eighth powers. -/
+theorem rSevenSeventh1_ne : rSevenSeventh1 ≠ 0 := by
+  have h := seventh1_neg
+  have g : 0 < rSevenSeventh1 := by
+    unfold rSevenSeventh1
+    linarith
+  exact g.ne'
+
+/-- r at n = 2/7, eighth powers. -/
+theorem rSevenSeventh2_ne : rSevenSeventh2 ≠ 0 := by
+  have h := seventh2_neg
+  have g : 0 < rSevenSeventh2 := by
+    unfold rSevenSeventh2
+    linarith
+  exact g.ne'
+
+/-- r at n = 3/7, eighth powers. -/
+theorem rSevenSeventh3_ne : rSevenSeventh3 ≠ 0 := by
+  have h := seventh3_pos
+  have g : 0 < rSevenSeventh3 := by
+    unfold rSevenSeventh3
+    linarith
+  exact g.ne'
+
+/-- r at n = 4/7, eighth powers. -/
+theorem rSevenSeventh4_ne : rSevenSeventh4 ≠ 0 := by
+  have h := seventh4_pos
+  have g : 0 < rSevenSeventh4 := by
+    unfold rSevenSeventh4
+    linarith
+  exact g.ne'
+
+/-- r at n = 5/7, eighth powers. -/
+theorem rSevenSeventh5_ne : rSevenSeventh5 ≠ 0 := by
+  have h := seventh5_neg
+  have g : 0 < rSevenSeventh5 := by
+    unfold rSevenSeventh5
+    linarith
+  exact g.ne'
+
+/-- r at n = 6/7, eighth powers. -/
+theorem rSevenSeventh6_ne : rSevenSeventh6 ≠ 0 := by
+  have h := seventh6_neg
+  have g : 0 < rSevenSeventh6 := by
+    unfold rSevenSeventh6
+    linarith
+  exact g.ne'
+
+/-- r at n = 1/3, eighth powers. -/
+theorem rSevenThird1_ne : rSevenThird1 ≠ 0 := third1_pos.ne'
+
+/-- r at n = 2/3, eighth powers. -/
+theorem rSevenThird2_ne : rSevenThird2 ≠ 0 := third2_pos.ne'
+
+/-- None of the twenty numbers r is zero. -/
+theorem all_twenty :
+    rFiveFifth1 ≠ 0 ∧ rFiveFifth2 ≠ 0 ∧ rFiveFifth3 ≠ 0 ∧ rFiveFifth4 ≠ 0 ∧ rFiveHalf ≠ 0 ∧
+    rFiveThird1 ≠ 0 ∧ rFiveThird2 ≠ 0 ∧ rSevenSeventh1 ≠ 0 ∧ rSevenSeventh2 ≠ 0 ∧
+    rSevenSeventh3 ≠ 0 ∧ rSevenSeventh4 ≠ 0 ∧ rSevenSeventh5 ≠ 0 ∧ rSevenSeventh6 ≠ 0 ∧
+    rSevenFifth1 ≠ 0 ∧ rSevenFifth2 ≠ 0 ∧ rSevenFifth3 ≠ 0 ∧ rSevenFifth4 ≠ 0 ∧
+    rSevenHalf ≠ 0 ∧ rSevenThird1 ≠ 0 ∧ rSevenThird2 ≠ 0 :=
+  ⟨rFiveFifth1_ne, rFiveFifth2_ne, rFiveFifth3_ne, rFiveFifth4_ne, rFiveHalf_ne,
+    rFiveThird1_ne, rFiveThird2_ne, rSevenSeventh1_ne, rSevenSeventh2_ne, rSevenSeventh3_ne,
+    rSevenSeventh4_ne, rSevenSeventh5_ne, rSevenSeventh6_ne, rSevenFifth1_ne, rSevenFifth2_ne,
+    rSevenFifth3_ne, rSevenFifth4_ne, rSevenHalf_ne, rSevenThird1_ne, rSevenThird2_ne⟩
 
 end FHTNum
