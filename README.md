@@ -22,7 +22,8 @@ are visible hypotheses. The aim of this repository is to prove them one after th
 GitHub Actions builds every module with Lean 4.36.0 and Mathlib v4.36.0. `Audit.lean` then examines
 the axioms of every constant. Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 A gap, a warning or `native_decide` makes the run fail. The summary of each run shows the number of
-theorems and the build time per module.
+theorems, which of the twenty numbers r are proved nonzero and, if it is red, where and why it failed.
+`Report.lean` collects this and decides nothing.
 
 A statement counts as proved only if the latest run on `main` is green.
 

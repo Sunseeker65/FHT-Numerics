@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean and fix the versions
+        id: setup
         run: |
           set -euo pipefail
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
@@ -23,6 +24,7 @@ jobs:
           if [ ! -s lake-manifest.json ]; then lake update; fi
           test -s lake-manifest.json
       - uses: leanprover/lean-action@v1
+        id: cache
         with:
           build: false
           test: false
@@ -55,6 +57,7 @@ jobs:
           path: .lake/build
           key: numerics-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Audit axioms
+        id: audit
         run: |
           set +e -uo pipefail
           lake env lean Audit.lean 2>&1 | tee audit.log
@@ -62,24 +65,12 @@ jobs:
           if [ "$status" -ne 0 ] || ! grep -q 'AUDIT PASS' audit.log; then exit 1; fi
       - name: Report
         if: always()
-        run: |
-          {
-            echo "## Result"
-            grep -hE 'AUDIT (PASS|FAILED)' audit.log 2>/dev/null || echo "The audit did not run."
-            echo
-            echo "Errors: ${BUILD_ERRORS:-?}, warnings: ${BUILD_WARNINGS:-?}, build time: ${BUILD_SECONDS:-?} s"
-            echo
-            echo "## Time per module"
-            echo '```'
-            grep -E 'Built FHTNumerics' build.log 2>/dev/null || echo "No module was built anew."
-            echo '```'
-            if grep -qE '^(error|warning):' build.log 2>/dev/null; then
-              echo "## Errors and warnings"
-              echo '```'
-              grep -E -A12 '^(error|warning):' build.log | head -c 60000
-              echo '```'
-            fi
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          STEP_SETUP: ${{ steps.setup.outcome }}
+          STEP_CACHE: ${{ steps.cache.outcome }}
+          STEP_BUILD: ${{ steps.build.outcome }}
+          STEP_AUDIT: ${{ steps.audit.outcome }}
+        run: bash .github/scripts/report.sh | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep the logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -88,6 +79,7 @@ jobs:
           path: |
             build.log
             audit.log
+            report.log
             lake-manifest.json
           if-no-files-found: ignore
 # END OF WORKFLOW
